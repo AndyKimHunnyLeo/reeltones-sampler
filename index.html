@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReelTones • Fishing sampler</title>
+<style>
+*{box-sizing:border-box}
+body{background:#082528;color:#fcf2d4;font:16px/1.5 system-ui,sans-serif;max-width:620px;margin:auto;padding:24px 16px}
+header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font:italic bold clamp(31px,7vw,49px)/1 Georgia,serif;letter-spacing:-2px;margin:0}
+small{letter-spacing:.12em;font-size:11px;font-weight:bold}
+i{color:#ff9964}
+svg{display:block;width:100%;background:#f6edcc;margin:20px 0;border-radius:12px}
+button,a,input{cursor:pointer}
+button,.download{font:inherit;font-weight:650;border-radius:10px;border:none;background:#a3e7c6;color:#0e3236;min-height:48px;flex:1;padding:9px 2px}
+button[aria-pressed=true],#all{background:#ffa071}
+button:hover,a:hover{filter:brightness(1.12)}
+#all{flex:1.8}
+a{color:#ace9cc;text-underline-offset:4px}
+input{accent-color:#ffa071;width:100%;margin:16px 0 22px}
+label{display:block;color:#e3f0da}
+#status{color:#abe6c8;margin:18px 0}
+footer{margin-top:24px;border-top:1px solid #366064;padding-top:14px;font-size:14px;flex-wrap:wrap}
+</style>
+<header><h1>Reel<i>Tones</i></h1><small>FREE SAMPLER</small></header>
+<svg viewBox="0 0 420 166" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<circle cx="271" cy="85" r="72" fill="#ff9258"/>
+<path d="M29 142L113 101L151 126L255 77L278 87L375 40L420 56V166H0Z" fill="#a2c6aa"/>
+<path d="M0 153L73 137L127 140L205 105L299 121L376 68L420 57V166H0Z" fill="#478783"/>
+<defs><path id="pine" d="M-4 0L-4 -7L-18 -7L-10 -21L-15 -21L-6 -37L-11 -37L0 -62L11 -37L6 -37L15 -21L10 -21L18 -7L4 -7V0Z" fill="#103e40"/></defs>
+<g fill="#103e40"><use href="#pine" transform="translate(375 120) scale(1.2)"/><use href="#pine" transform="translate(412 121) scale(1.65)"/><use href="#pine" transform="translate(348 126) scale(.79)"/><use href="#pine" transform="translate(135 148) scale(.56)"/><use href="#pine" transform="translate(117 150) scale(.36)"/>
+<path d="M60 166L155 137L268 137L420 95V166Z"/></g>
+<path d="M93 158h110m18-6h42m10 7h105m-61-27h64m-30 9h61" stroke="#92d3bd" stroke-width="2"/>
+<g transform="translate(223 80) rotate(-26)">
+<path d="M-59 4Q-15 -48 70 -8L54 1L68 6Q17 39 -59 12L-91 23L-85 3L-96 -21Z" fill="#102f33" stroke="#f8f1d8" stroke-width="3"/>
+<path d="M-49 10Q5 4 63 7Q13 32 -49 10" fill="#fcf3d5"/>
+<path d="M-34 -15L-20 -33L3 -24L8 -17ZM-11 15L-21 28L4 24L15 14Z" fill="#173a3a"/>
+<path d="M-42 3Q1 -29 46 -11Q1 -13 -42 3" fill="#88dfba"/>
+<circle cx="44" cy="-5" r="5" fill="#fff4cd"/><circle cx="45" cy="-5" r="2.5" fill="#102f33"/>
+<path d="M26 -10Q19 -2 29 8M12 0L-6 12L-4 2" fill="none" stroke="#86c3ad" stroke-width="2"/>
+<g fill="#fff4cd"><circle cx="-18" cy="-4" r="2"/><circle cx="-6" cy="-7" r="2"/><circle cx="5" cy="-9" r="2"/></g>
+</g>
+<path d="M284 52Q338 57 350 -4" fill="none" stroke="#143739" stroke-width="1.6"/>
+<g fill="#fcf3ce"><path d="M151 145l-21-22 27 13 27-15-12 24ZM217 135l-8-17 15 13 23-14-13 18Z"/><ellipse cx="191" cy="149" rx="29" ry="1.7"/><circle cx="142" cy="112" r="4"/><circle cx="198" cy="122" r="3"/><circle cx="163" cy="132" r="3"/></g>
+<path d="M107 46q10 0 14 6q5-10 15-11m-3-16q7 0 11 4q5-7 12-8" stroke="#183d3b" fill="none" stroke-width="2.5"/>
+</svg>
+<div class="row"><button id="all">Play sequence</button><button id="stop">Stop</button></div>
+<p role="status" id="status">Try a sound or play the 8.65 s fishing sequence.</p>
+<div class="row"><button id="bobber">Bobber</button><button id="reel" aria-pressed="false">Reel loop</button><button id="catch">Catch</button></div>
+<p class="row"><label for="speed">Reel speed</label><output for="speed" id="rate">1.00×</output></p>
+<input id="speed" type="range" min="50" max="180" step="5" value="100">
+<small>DOWNLOAD INDIVIDUAL WAV FILES</small>
+<p class="row"><a href="#bobber" data-file="bobber" download="bobber-1.wav">Bobber</a><a href="#reel" data-file="reel" download="reel-loop-1.wav">Reel loop</a><a href="#catch" data-file="catch" download="catch-1.wav">Catch</a></p>
+<footer>Use the three WAVs in commercial games. No credit required. Please don't redistribute the standalone sounds. <a href="https://github.com/AndyKimHunnyLeo/reeltones-sampler">Source &amp; guide</a></footer>
+<script>
+const $ = id => document.getElementById(id);
+const urls = {bobber:'sounds/bobber-1.wav',reel:'sounds/reel-loop-1.wav',catch:'sounds/catch-1.wav',all:'sounds/preview.wav'};
+for (const link of document.querySelectorAll('[data-file]')) {
+  const url = urls[link.dataset.file];
+  if (url.startsWith('data:')) {
+    const bytes = Uint8Array.from(atob(url.split(',')[1]), c => c.charCodeAt(0));
+    link.href = URL.createObjectURL(new Blob([bytes], {type:'audio/wav'}));
+  } else {
+    link.href = url;
+  }
+}
+let ctx, voice, ticket = 0;
+const buffers = {};
+const speed = () => $('speed').value / 100;
+function stop() {
+  ticket++;
+  if (voice) {
+    const now = ctx.currentTime;
+    voice.gain.gain.setTargetAtTime(0, now, 0.004);
+    voice.src.stop(now + 0.025);
+    voice = null;
+  }
+  $('reel').setAttribute('aria-pressed','false');
+  $('status').textContent = 'Ready';
+}
+async function play(key) {
+  const toggle = key === 'reel' && voice?.key === key;
+  stop();
+  if (toggle) return;
+  const request = ticket;
+  try {
+    ctx ??= new AudioContext();
+    await ctx.resume();
+    if (!buffers[key]) {
+      const response = await fetch(urls[key]);
+      buffers[key] = await ctx.decodeAudioData(await response.arrayBuffer());
+    }
+    if (request !== ticket) return;
+    const src = ctx.createBufferSource(), gain = ctx.createGain();
+    src.buffer = buffers[key];
+    src.loop = key === 'reel';
+    if (src.loop) src.playbackRate.value = speed();
+    gain.gain.value = 0.55;
+    src.connect(gain).connect(ctx.destination);
+    voice = {key,src,gain};
+    src.onended = () => { if (voice?.src === src) {voice = null; stop();} };
+    src.start();
+    $('reel').setAttribute('aria-pressed',String(src.loop));
+    $('status').textContent = src.loop ? 'Reeling • Move the slider to change speed.' : key === 'all' ? 'Playing the full fishing sequence' : 'Playing ' + key;
+  } catch {
+    if (ticket === request) $('status').textContent = 'Open the offline sampler from Releases or serve the source folder over HTTP.';
+  }
+}
+for (const key of Object.keys(urls)) $(key).onclick = () => play(key);
+$('stop').onclick = stop;
+$('speed').oninput = () => {
+  $('rate').textContent = speed().toFixed(2) + '×';
+  if (voice?.key === 'reel') voice.src.playbackRate.setTargetAtTime(speed(),ctx.currentTime,0.03);
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+</script>
+</html>
