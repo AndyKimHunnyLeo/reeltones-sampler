@@ -4,6 +4,8 @@
 
 This Web Audio example gives a fishing minigame three sounds with no dependencies. The download also includes an 8.65-second preview of the full fishing sequence.
 
+For more control, [ReelTones Studio on itch.io](https://reeltones.itch.io/fishing-sfx-studio) (US$2) includes an offline editor and 120 WAVs. Adjust speed, tension, weight and seed, then export the result. The three free sounds below can be used on their own.
+
 | File | Use it when |
 | --- | --- |
 | [Bobber](sounds/bobber-1.wav) | The float hits the water |
