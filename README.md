@@ -45,6 +45,12 @@ function retrieve(context, reel) {
 
 For the complete example, see [index.html](index.html). To build the self-contained edition from this folder, run `python3 build.py` and open `ReelTones-Sampler.html`. No server or installation required for the built file.
 
+## Inside the full editor
+
+[![Studio preview with the Harbor reel loop, waveform and four controls](studio.png)](https://reeltones.itch.io/fishing-sfx-studio)
+
+Try the Harbor reel at speed 54, tension 51, weight 64 and seed 29 to recreate the included loop. Use **Variation** for the next seed and **Save WAV** to export it. The editor is part of the [full download on itch.io](https://reeltones.itch.io/fishing-sfx-studio).
+
 ## Need a different sound?
 
 [Describe the cue](https://github.com/AndyKimHunnyLeo/reeltones-sampler/issues/new?template=sound-request.yml) and how it fits your game. The form accepts suggestions and paid briefs that allow AI-assisted sound design. Keep contact and payment information private.
