@@ -1,0 +1,34 @@
+name: Request a fishing sound
+description: Suggest a cue or tell us about a paid game audio brief
+title: "[Sound request] "
+body:
+  - type: markdown
+    attributes:
+      value: "This request is public. Keep contact information, payment details and unreleased builds private. Requests are non-binding. ReelTones uses AI-assisted code to synthesize sounds."
+  - type: textarea
+    id: effect
+    attributes:
+      label: What should the player hear?
+      description: Describe the game event, mood, target duration and whether it loops.
+      placeholder: A wooden spool turning slowly for a hand line, two seconds, seamless.
+    validations:
+      required: true
+  - type: dropdown
+    id: use
+    attributes:
+      label: Request type
+      options:
+        - Suggestion for the library
+        - Paid brief that permits AI-assisted synthesis
+    validations:
+      required: true
+  - type: input
+    id: format
+    attributes:
+      label: Engine and audio format
+      placeholder: Godot 4, mono WAV, 48 kHz
+  - type: input
+    id: budget
+    attributes:
+      label: Optional budget for paid briefs in USD
+      description: No cryptocurrency. Do not post payment details.

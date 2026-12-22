@@ -10,6 +10,10 @@ This Web Audio example gives a fishing minigame three sounds with no dependencie
 | [Reel](sounds/reel-loop-1.wav) | The player holds the retrieve button |
 | [Catch](sounds/catch-1.wav) | The fish lands |
 
+[![A hooked fish jumps over a mountain lake at sunset](lake.svg)](https://github.com/AndyKimHunnyLeo/reeltones-sampler/releases/latest)
+
+[Listen to the sequence](https://github.com/AndyKimHunnyLeo/reeltones-sampler/releases/latest/download/ReelTones-Free.zip) by extracting the ZIP and opening `preview.wav`. The three individual sounds are included too.
+
 ## Put the loop in your game
 
 Each WAV is 48 kHz, 16-bit mono PCM. Loop the **whole** reel clip, from sample 0 to 96,000 exclusive. In a browser, decode once and use a new AudioBufferSourceNode per cast. The sampler changes playback rate without restarting the loop. Pitch moves with speed.
@@ -38,6 +42,10 @@ function retrieve(context, reel) {
 ```
 
 For the complete example, see [index.html](index.html). To build the self-contained edition from this folder, run `python3 build.py` and open `ReelTones-Sampler.html`. No server or installation required for the built file.
+
+## Need a different sound?
+
+[Describe the cue](https://github.com/AndyKimHunnyLeo/reeltones-sampler/issues/new?template=sound-request.yml) and how it fits your game. The form accepts suggestions and paid briefs that allow AI-assisted sound design. Keep contact and payment information private.
 
 ## Usage
 
